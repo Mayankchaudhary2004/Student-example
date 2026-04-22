@@ -22,7 +22,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     try {
-      const res = await axios.post('http://localhost:5000/api/login', { email, password });
+      const res = await axios.post('/api/login', { email, password });
       const { token, ...userData } = res.data;
       
       localStorage.setItem('token', token);
@@ -39,7 +39,7 @@ export const AuthProvider = ({ children }) => {
 
   const register = async (name, email, password, course) => {
     try {
-      await axios.post('http://localhost:5000/api/register', { name, email, password, course });
+      await axios.post('/api/register', { name, email, password, course });
       return true;
     } catch (error) {
       console.error('Register error:', error.response?.data?.message || error.message);
@@ -57,13 +57,13 @@ export const AuthProvider = ({ children }) => {
   const updateProfile = async (type, data) => {
     try {
       if (type === 'course') {
-        const res = await axios.put('http://localhost:5000/api/update-course', data);
+        const res = await axios.put('/api/update-course', data);
         const updatedUser = { ...user, course: res.data.course };
         setUser(updatedUser);
         localStorage.setItem('user', JSON.stringify(updatedUser));
         return 'Course updated successfully';
       } else if (type === 'password') {
-        const res = await axios.put('http://localhost:5000/api/update-password', data);
+        const res = await axios.put('/api/update-password', data);
         return res.data.message;
       }
     } catch (error) {
